@@ -1,0 +1,21 @@
+# Core working packages (no compilation required)
+yfinance==0.2.44
+matplotlib==3.7.5
+seaborn==0.12.2
+plotly==5.15.0
+tqdm==4.65.0
+joblib==1.3.2
+pyyaml==6.0.1
+configparser==6.0.0
+requests==2.31.0
+
+# Try these versions (should work without compilation)
+numpy==1.21.6
+pandas==1.5.3
+scikit-learn==1.2.2
+
+# Optional - install after core packages work
+tensorflow==2.10.1
+ta==0.9.0
+stockstats==0.3.2
+python-dotenv==1.0.0

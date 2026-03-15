@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profit Alert</title>
+</head>
+<body>
+    <script>
+        if ("Notification" in window) {
+            Notification.requestPermission().then(function (permission) {
+                if (permission === "granted") {
+                    new Notification("💰 PROFIT ALERT", {
+                        body: "💰 DIAMOND PICK ALERT!
+📈 TCS.NS
+💰 ₹3,450.00 → ₹3,845.00
+💵 Profit: ₹395.00 (+11.4%)
+📊 Score: 94/100
+⚡ BUY NOW!",
+                        icon: "profit.png"
+                    });
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+        
