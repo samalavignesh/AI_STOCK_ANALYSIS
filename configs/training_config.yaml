@@ -1,0 +1,63 @@
+# Training Configuration for Stock Prediction
+
+# Data Configuration
+data:
+  cache_dir: "data/raw"
+  symbol: "RELIANCE.NS"
+  period: "5y"
+  use_cached: true
+
+# Preprocessing Configuration
+preprocessing:
+  scaler: "minmax"  # Options: minmax, standard, robust
+
+# Feature Engineering Configuration
+features:
+  use_technical_indicators: true
+  use_custom_features: true
+  use_lag_features: true
+  use_rolling_features: true
+  lag_periods: [1, 2, 3, 5, 10]
+  rolling_windows: [5, 10, 20, 30]
+
+# Model Configuration
+model:
+  type: "lstm"  # Options: lstm, bidirectional
+  sequence_length: 60
+  params:
+    lstm_units: [128, 64, 32]
+    dropout_rate: 0.2
+    recurrent_dropout: 0.2
+    dense_units: 32
+    learning_rate: 0.001
+    batch_size: 32
+    epochs: 100
+    patience: 10
+
+# Training Configuration
+training:
+  test_size: 0.2
+  validation_size: 0.2
+  model_save_path: "models/best_lstm_model.h5"
+  ensemble_save_path: "models/ensemble"
+  preprocessor_save_path: "models/preprocessor.joblib"
+
+# Prediction Configuration
+prediction:
+  data_period: "1y"
+  model_path: "models/best_lstm_model.h5"
+  ensemble_path: "models/ensemble"
+  preprocessor_path: "models/preprocessor.joblib"
+
+# Evaluation Configuration
+evaluation:
+  period: "6mo"
+  test_size: 0.2
+  model_path: "models/best_lstm_model.h5"
+  ensemble_path: "models/ensemble"
+  preprocessor_path: "models/preprocessor.joblib"
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message%"
